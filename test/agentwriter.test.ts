@@ -249,3 +249,50 @@ test('an empty account says so, rather than claiming a rate limit', async () => 
     },
   );
 });
+
+/** Infernet's chat API as the c0mpute provider sees it: a job, then its SSE stream. */
+function fakeC0mpute(answer, sent = []) {
+  return async (url, init) => {
+    sent.push(String(url));
+    if (String(url).endsWith('/api/chat')) {
+      return new Response(JSON.stringify({ jobId: 'job1', source: 'p2p', model: 'qwen2.5:7b' }), { status: 200 });
+    }
+    if (String(url).includes('/api/chat/stream/')) {
+      if (answer === null) {
+        return new Response(JSON.stringify({ error: 'boom' }), { status: 500 });
+      }
+      const body = [
+        `event: meta\ndata: ${JSON.stringify({ model: 'qwen2.5:7b' })}\n\n`,
+        `event: token\ndata: ${JSON.stringify({ text: answer })}\n\n`,
+        `event: done\ndata: {}\n\n`,
+      ].join('');
+      return new Response(body, { status: 200, headers: { 'content-type': 'text/event-stream' } });
+    }
+    return new Response(JSON.stringify({ choices: [{ message: { content: FULL } }] }), { status: 200 });
+  };
+}
+
+test('c0mpute is tried first whenever it is on', () => {
+  assert.equal(writerProvider({ ...CONFIG, c0mpute: { apiKey: null } }), 'c0mpute');
+  assert.equal(
+    writerProvider({ ...CONFIG, c0mpute: { apiKey: 'ik' }, anthropicApiKey: 'sk-y', openaiApiKey: 'sk-x' }),
+    'c0mpute',
+  );
+  assert.equal(writerProvider({ ...CONFIG, c0mpute: null }), null, 'C0MPUTE_DISABLED with no keys is off');
+});
+
+test('a c0mpute answer becomes the draft', async () => {
+  const sent = [];
+  const values = await draftListing('A real brief about a real job.', { boardName: 'B', orgName: null },
+    { ...CONFIG, c0mpute: { apiKey: 'ik_test' }, openaiApiKey: 'sk-oai' }, fakeC0mpute(FULL, sent));
+  assert.equal(values['title'], 'Senior Go Engineer');
+  assert.ok(sent.every((url) => !url.includes('openai')), 'the vendor is never called');
+});
+
+test('a c0mpute failure falls back to the vendor', async () => {
+  const sent = [];
+  const values = await draftListing('A real brief about a real job.', { boardName: 'B', orgName: null },
+    { ...CONFIG, c0mpute: { apiKey: 'ik_test' }, openaiApiKey: 'sk-oai' }, fakeC0mpute(null, sent));
+  assert.equal(values['title'], 'Senior Go Engineer');
+  assert.equal(sent.at(-1), 'https://api.openai.com/v1/chat/completions');
+});

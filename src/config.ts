@@ -37,6 +37,13 @@ export interface Config {
    */
   anthropicApiKey: string | null;
   openaiApiKey: string | null;
+  /**
+   * The c0mpute peer network, tried before either vendor. On unless
+   * C0MPUTE_DISABLED is set; the key is an Infernet account key, and without
+   * one the network still answers on its small free tier. Optional so a
+   * hand-built config in a test can leave it out, which means off.
+   */
+  c0mpute?: { apiKey: string | null } | null;
   /** Overrides the per-provider default model. */
   writerModel: string | null;
   /**
@@ -199,6 +206,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     mailFrom: env['MAIL_FROM']?.trim() || defaultMailFrom(publicUrl, boardName),
     anthropicApiKey: env['ANTHROPIC_API_KEY']?.trim() || null,
     openaiApiKey: env['OPENAI_API_KEY']?.trim() || null,
+    c0mpute: flag(env['C0MPUTE_DISABLED'])
+      ? null
+      : { apiKey: env['C0MPUTE_API_KEY']?.trim() || null },
     writerModel: env['WRITER_MODEL']?.trim() || null,
     coinpay: coinpayConfig(env),
     legacyKeyMigration: env['LEGACY_KEY_MIGRATION']?.trim().toLowerCase() !== 'off',
