@@ -14,6 +14,9 @@ importers:
       '@profullstack/affiliates':
         specifier: ^0.2.0
         version: 0.2.0
+      '@profullstack/ai-providers':
+        specifier: 0.3.2
+        version: 0.3.2
       '@profullstack/coinpay-onboard':
         specifier: 0.3.1
         version: 0.3.1
@@ -22,7 +25,7 @@ importers:
         version: 1.0.3
       '@profullstack/footer':
         specifier: latest
-        version: 0.7.0
+        version: 0.7.2
       '@profullstack/hqtui':
         specifier: ^0.11.1
         version: 0.11.1
@@ -158,6 +161,11 @@ packages:
     engines: {node: '>=22.13'}
     hasBin: true
 
+  '@profullstack/ai-providers@0.3.2':
+    resolution: {integrity: sha512-WPh0+7yvMhHMY6Y1AZF/BSSc6PguuNjzV7wn7y6B/WyaWMuMXdP42tp9OYjTQu3IU+f4AZOgZWKu27TVtxN2bg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   '@profullstack/coinpay-onboard@0.3.1':
     resolution: {integrity: sha512-+K7D6uaX10y+0V5sg7To1jKwNG8iCNbN9SSW6q5ACzoiDNswMox3G7gzY/Swxd128klq7ecN2Ni4JVNr50nRIQ==}
     engines: {node: '>=20'}
@@ -166,8 +174,8 @@ packages:
   '@profullstack/emailer@1.0.3':
     resolution: {integrity: sha512-VyAtCcfnSI6LOwJvWogCr3ZNmEsaZw+iuWrqnosLsdcKsbRyCrCmXigMNZJZEjlgYlR+lK//PwNPG+xtCFvWAw==}
 
-  '@profullstack/footer@0.7.0':
-    resolution: {integrity: sha512-Xvisf7+VTTy7VsX7UTY0VijybHr+Cx3hxlnNT0ExOHq6i1sUxQ1yM1wjYQJumP86oan93vgBODR6DQ0uZKINoA==}
+  '@profullstack/footer@0.7.2':
+    resolution: {integrity: sha512-2Va4LEsVM7PJEGkiNaSn//Zbp3u/EP1jhJff0Q8WfhKZJieUxqXPZZGv0R3qQjy4qiFMNYQATuNXM4ZXNXsVpA==}
     engines: {node: '>=18'}
     hasBin: true
     peerDependencies:
@@ -970,6 +978,8 @@ snapshots:
     transitivePeerDependencies:
       - react
 
+  '@profullstack/ai-providers@0.3.2': {}
+
   '@profullstack/coinpay-onboard@0.3.1':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.7)
@@ -980,7 +990,7 @@ snapshots:
 
   '@profullstack/emailer@1.0.3': {}
 
-  '@profullstack/footer@0.7.0': {}
+  '@profullstack/footer@0.7.2': {}
 
   '@profullstack/hqtui@0.11.1': {}
 

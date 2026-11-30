@@ -8,12 +8,14 @@
  * listing exists. A model writing straight into the database would be the one
  * shape this board has said it will not ship.
  *
- * Two providers, because this is MIT software other people self-host and a
- * board that only works if you bank with one vendor is not self-hostable. The
- * keys that are set decide; when neither is set the feature is simply absent
- * from the page rather than present and broken. With both set, the second is
- * a fallback: a provider that is out of credits or down hands the brief to the
- * other one instead of the employer.
+ * The c0mpute peer network first (through @profullstack/ai-providers), then
+ * the two vendors, because this is MIT software other people self-host and a
+ * board that only works if you bank with one vendor is not self-hostable.
+ * c0mpute is on unless C0MPUTE_DISABLED is set; the vendor keys that are set
+ * decide the rest. With nothing available the feature is absent from the page
+ * rather than present and broken. Each later provider is a fallback: one that
+ * is out of credits, busy or down hands the brief to the next instead of the
+ * employer.
  *
  * Written against the two REST APIs directly rather than either vendor SDK.
  * One dependency per provider to fill in a form is a poor trade for a package
@@ -31,20 +33,23 @@ import {
   WORKPLACES,
 } from '../schema/job.ts';
 import { parsePayLine } from '../schema/pay.ts';
+import { C0mputeProvider, getAi } from '@profullstack/ai-providers';
 
 /** The model was asked and could not answer. Never fatal to the page. */
 export class AgentWriterProblem extends Error {}
 
-export type WriterProvider = 'anthropic' | 'openai';
+export type WriterProvider = 'c0mpute' | 'anthropic' | 'openai';
 
 /**
  * The providers this instance can use, in the order they are tried.
  *
- * Anthropic first when both are set, so the same brief goes to the same model
- * whenever it can; OpenAI only answers when Anthropic could not.
+ * c0mpute first: the vendor accounts are not being topped up. Then Anthropic
+ * when both vendor keys are set, so the same brief goes to the same model
+ * whenever it can; OpenAI only answers when the others could not.
  */
 export function writerProviders(config: Config): WriterProvider[] {
   const providers: WriterProvider[] = [];
+  if (config.c0mpute != null) providers.push('c0mpute');
   if (config.anthropicApiKey !== null) providers.push('anthropic');
   if (config.openaiApiKey !== null) providers.push('openai');
   return providers;
@@ -159,9 +164,11 @@ export async function draftListing(
   for (const provider of providers) {
     try {
       const raw =
-        provider === 'anthropic'
-          ? await askAnthropic(prompt, config, fetchImpl)
-          : await askOpenAi(prompt, config, fetchImpl);
+        provider === 'c0mpute'
+          ? await askC0mpute(prompt, config, fetchImpl)
+          : provider === 'anthropic'
+            ? await askAnthropic(prompt, config, fetchImpl)
+            : await askOpenAi(prompt, config, fetchImpl);
       return fieldsFromModelJson(raw);
     } catch (error) {
       if (!(error instanceof AgentWriterProblem)) throw error;
@@ -172,6 +179,50 @@ export async function draftListing(
     }
   }
   throw problem ?? new AgentWriterProblem('This board has no model configured.');
+}
+
+/**
+ * The c0mpute peer network, through the house package.
+ *
+ * In production this goes through the package's shared router, so a network
+ * with no free node is parked for a while instead of making every employer
+ * wait it out again. A test passes its own fetch and gets a provider of its
+ * own. Peer nodes are slower than a vendor (minutes, not seconds, on a busy
+ * day); the page waits, and C0MPUTE_TIMEOUT_MS bounds it.
+ */
+async function askC0mpute(
+  prompt: string,
+  config: Config,
+  fetchImpl: typeof fetch,
+): Promise<string> {
+  const request = {
+    system: SYSTEM,
+    user: prompt,
+    maxTokens: 2000,
+    json: true,
+    feature: 'agenticjobs.draft',
+  };
+  try {
+    if (fetchImpl === globalThis.fetch) {
+      const { value } = await getAi().run((p) => p.generate(request), {
+        feature: 'agenticjobs.draft',
+        only: ['c0mpute'],
+      });
+      if (value.text.trim() === '') throw new Error('empty answer');
+      return value.text;
+    }
+    const own = new C0mputeProvider({
+      ...(config.c0mpute?.apiKey ? { apiKey: config.c0mpute.apiKey } : {}),
+      fetch: fetchImpl,
+    });
+    const { text } = await own.generate(request);
+    if (text.trim() === '') throw new Error('empty answer');
+    return text;
+  } catch (error) {
+    // The network's own message goes to the log, never to the page.
+    console.error(`agent writer: c0mpute failed: ${String(error).slice(0, 300)}`);
+    throw new AgentWriterProblem('The c0mpute network could not draft that one. Try again shortly.');
+  }
 }
 
 /**
