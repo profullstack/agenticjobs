@@ -61,7 +61,7 @@ export function newsletterRoutes(): Hono<AppEnv> {
     const { pool } = c.get('deps');
     const viewer = requireViewer(c);
     if (viewer instanceof Response) return viewer;
-    const body = await c.req.parseBody().catch(() => ({}));
+    const body = await c.req.parseBody().catch(() => ({} as Record<string, string | File>));
     const subscribed = body['newsletter'] === 'on';
     await pool.query('update users set newsletter = $2 where id = $1', [viewer.id, subscribed]);
     return c.redirect('/newsletter/preferences?updated=1', 303);
@@ -76,7 +76,7 @@ export function newsletterRoutes(): Hono<AppEnv> {
 
   routes.post('/newsletter/unsubscribe', async (c) => {
     const { pool } = c.get('deps');
-    const body = await c.req.parseBody().catch(() => ({}));
+    const body = await c.req.parseBody().catch(() => ({} as Record<string, string | File>));
     const bodyToken = typeof body['token'] === 'string' ? body['token'] : '';
     const token = new URL(c.req.url).searchParams.get('token') ?? bodyToken;
     const oneClick = body['List-Unsubscribe'] === 'One-Click';
