@@ -73,3 +73,28 @@ test('weekly email includes the owner block, cross-promo, preferences, and RFC 8
   assert.match(message.text, /More from the network/);
   assert.match(message.text, /newsletter\/preferences/);
 });
+
+test('the newsletter JSON preview is registered before the v1 fallback', async () => {
+  const { createApp } = await import('../dist/server/app.js');
+  const { loadConfig } = await import('../dist/config.js');
+  const previousPromo = process.env['CROSS_PROMO'];
+  process.env['CROSS_PROMO'] = 'bundled';
+  try {
+    const app = createApp(
+      { query: async () => ({ rows: [] }) } as never,
+      loadConfig({ PUBLIC_URL: 'https://agenticjobs.test', SECRET: 'newsletter-test' }),
+      null,
+      null,
+    );
+    const response = await app.fetch(
+      new Request('https://agenticjobs.test/api/v1/newsletter/preview'),
+    );
+    assert.equal(response.status, 200);
+    const body = (await response.json()) as { top?: unknown[]; text?: string };
+    assert.ok(Array.isArray(body.top));
+    assert.match(body.text ?? '', /Email preferences:/);
+  } finally {
+    if (previousPromo === undefined) delete process.env['CROSS_PROMO'];
+    else process.env['CROSS_PROMO'] = previousPromo;
+  }
+});

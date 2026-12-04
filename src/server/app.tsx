@@ -116,6 +116,9 @@ export function createApp(
   app.route('/', watchRoutes());
   app.route('/', creditRoutes());
   app.route('/', rankingRoutes());
+  // Newsletter preview includes /api/v1/newsletter/preview, so register it
+  // before apiRoutes' fallback handler for unknown v1 paths.
+  app.route('/', newsletterRoutes());
   app.route('/api/v1', apiRoutes());
   // The MCP tools call this same app, so the getter is resolved lazily: the
   // app does not exist yet at the point the routes are mounted on it.
@@ -124,7 +127,6 @@ export function createApp(
     mcpRoutes(() => app),
   );
   app.route('/auth/passkey', passkeyRoutes());
-  app.route('/', newsletterRoutes());
   app.route('/', discoveryRoutes());
   app.route('/', inboxRoutes());
   app.route('/', pageRoutes());
