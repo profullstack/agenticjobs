@@ -20,6 +20,9 @@ importers:
       '@profullstack/coinpay-onboard':
         specifier: 0.3.1
         version: 0.3.1
+      '@profullstack/cross-promo':
+        specifier: ^0.2.1
+        version: 0.2.1
       '@profullstack/emailer':
         specifier: ^1.0.3
         version: 1.0.3
@@ -41,6 +44,9 @@ importers:
       '@profullstack/synconfig':
         specifier: ^0.1.3
         version: 0.1.3
+      '@profullstack/weekly-digest':
+        specifier: 0.4.0
+        version: 0.4.0
       '@profullstack/x402-gateway':
         specifier: ^0.20.0
         version: 0.20.0
@@ -171,6 +177,11 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
+  '@profullstack/cross-promo@0.2.1':
+    resolution: {integrity: sha512-gFjNB/Qp3ErFqGmddo53wnbSy4A0oB5TCREZQjFonAuC+TPMIMlesXsdvIm5L0Y63ZhvkhBKiUtK6BgxAp69ag==}
+    engines: {node: '>=18'}
+    hasBin: true
+
   '@profullstack/emailer@1.0.3':
     resolution: {integrity: sha512-VyAtCcfnSI6LOwJvWogCr3ZNmEsaZw+iuWrqnosLsdcKsbRyCrCmXigMNZJZEjlgYlR+lK//PwNPG+xtCFvWAw==}
 
@@ -234,6 +245,10 @@ packages:
   '@profullstack/synconfig@0.1.3':
     resolution: {integrity: sha512-Ty/90ibgu2DVlablDeoFdItcobK+c8cMQFvuTfJOUlCfyvQZWoPjgt0JHPwTvq+ynOQ4i1ivBQ3K3PY/S4rObA==}
     engines: {node: '>=22'}
+
+  '@profullstack/weekly-digest@0.4.0':
+    resolution: {integrity: sha512-wfTO5OHrVP2IZS9MD4mUDijZhxryzIHgHIdOOwTwc5Ds3z5JyZwdYnwkiLCXSXcquX0pR5vGMBpBNjGmgrJ4tg==}
+    engines: {node: '>=18'}
 
   '@profullstack/x402-gateway@0.20.0':
     resolution: {integrity: sha512-gdOAsrxwBw4REZJHSpFR8HnC5lmuqQJGDPV8SAqZX6CQTi4HY7ztwysGcd9dp70EDYugYcHERC5hIrFtAFi1dA==}
@@ -988,6 +1003,8 @@ snapshots:
       - '@cfworker/json-schema'
       - supports-color
 
+  '@profullstack/cross-promo@0.2.1': {}
+
   '@profullstack/emailer@1.0.3': {}
 
   '@profullstack/footer@0.7.0': {}
@@ -1009,6 +1026,8 @@ snapshots:
   '@profullstack/referrals@0.1.0': {}
 
   '@profullstack/synconfig@0.1.3': {}
+
+  '@profullstack/weekly-digest@0.4.0': {}
 
   '@profullstack/x402-gateway@0.20.0':
     dependencies:

@@ -28,6 +28,7 @@ import { inboxRoutes } from './routes/inbox.tsx';
 import { discoveryRoutes } from './routes/discovery.ts';
 import { mcpRoutes } from './routes/mcp.ts';
 import { passkeyRoutes } from './routes/passkey.ts';
+import { newsletterRoutes } from './routes/newsletter.tsx';
 import { apiCors, securityHeaders, withViewer } from './middleware.ts';
 import { Layout } from '../views/layout.tsx';
 import { createMailer } from '../core/mail.ts';
@@ -123,6 +124,7 @@ export function createApp(
     mcpRoutes(() => app),
   );
   app.route('/auth/passkey', passkeyRoutes());
+  app.route('/', newsletterRoutes());
   app.route('/', discoveryRoutes());
   app.route('/', inboxRoutes());
   app.route('/', pageRoutes());

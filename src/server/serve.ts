@@ -12,6 +12,8 @@ import { startAnnouncing, type Announcer } from '../directory/announce.ts';
 import { createCoinPay, sweepLegacyTokens } from '../core/coinpay.ts';
 import { sweep } from '../directory/registry.ts';
 import { createApp } from './app.tsx';
+import { createMailer } from '../core/mail.ts';
+import { runWeeklyDigest } from '../core/newsletter.ts';
 
 export interface Running {
   config: Config;
@@ -42,7 +44,8 @@ export async function startServer(overrides: Partial<Config> = {}): Promise<Runn
     console.log(`migrated: ${migrated.applied.join(', ')}`);
   }
 
-  const app = createApp(pool, config);
+  const mailer = createMailer(config);
+  const app = createApp(pool, config, mailer);
   const server = serve({ fetch: app.fetch, port: config.port, hostname: config.host });
 
   console.log(`${config.boardName} on http://localhost:${config.port} (bound ${config.host})`);
@@ -101,6 +104,24 @@ export async function startServer(overrides: Partial<Config> = {}): Promise<Runn
     setTimeout(runTokens, 15_000).unref?.();
   }
 
+  let newsletterSweeper: NodeJS.Timeout | null = null;
+  if (mailer !== null) {
+    const runNewsletter = (): void => {
+      void runWeeklyDigest(pool, config, mailer)
+        .then((result) => {
+          if (result.sent > 0 || result.failed > 0 || result.pending > 0) {
+            console.log(`weekly digest ${JSON.stringify(result)}`);
+          }
+        })
+        .catch((error: unknown) => console.error('weekly digest failed', error));
+    };
+    newsletterSweeper = setInterval(runNewsletter, 10 * 60 * 1000);
+    newsletterSweeper.unref?.();
+    // The weekly runner skips a missed first slot so this rollout can complete
+    // its self-test before the first subscriber batch next Friday.
+    setTimeout(runNewsletter, 60_000).unref?.();
+  }
+
   let sweeper: NodeJS.Timeout | null = null;
   if (config.isDirectory) {
     console.log('  directory   on');
@@ -127,6 +148,7 @@ export async function startServer(overrides: Partial<Config> = {}): Promise<Runn
     stop: async () => {
       announcer?.stop();
       if (sweeper !== null) clearInterval(sweeper);
+      if (newsletterSweeper !== null) clearInterval(newsletterSweeper);
       if (tokenSweeper !== null) clearInterval(tokenSweeper);
       await new Promise<void>((resolve) => server.close(() => resolve()));
     },
