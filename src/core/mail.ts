@@ -25,6 +25,7 @@ export interface Message {
   subject: string;
   html: string;
   text: string;
+  headers?: Record<string, string>;
 }
 
 export interface Mailer {
@@ -53,6 +54,7 @@ export function createMailer(
           subject: message.subject,
           html: message.html,
           text: message.text,
+          ...(message.headers === undefined ? {} : { headers: message.headers }),
         });
         // An unverified sending domain is a 403 whatever the key is, and a
         // dead key is a 401. Both arrive here as `sent: false` with the
