@@ -67,8 +67,8 @@ test('weekly email includes the owner block, cross-promo, preferences, and RFC 8
 
   assert.equal(message.headers?.['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
   assert.match(message.headers?.['List-Unsubscribe'] ?? '', /https:\/\/agenticjobs\.work\/newsletter\/unsubscribe/);
-  assert.match(message.text, /Top 1 this week/);
-  assert.match(message.text, /Your listing/);
+  assert.match(message.text, /TOP 1 THIS WEEK/);
+  assert.match(message.text, /YOUR LISTING/);
   assert.match(message.text, /3 applications/);
   assert.match(message.text, /More from the network/);
   assert.match(message.text, /newsletter\/preferences/);
