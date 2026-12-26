@@ -8,14 +8,12 @@
  * listing exists. A model writing straight into the database would be the one
  * shape this board has said it will not ship.
  *
- * The c0mpute peer network first (through @profullstack/ai-providers), then
- * the two vendors, because this is MIT software other people self-host and a
- * board that only works if you bank with one vendor is not self-hostable.
- * c0mpute is on unless C0MPUTE_DISABLED is set; the vendor keys that are set
- * decide the rest. With nothing available the feature is absent from the page
- * rather than present and broken. Each later provider is a fallback: one that
- * is out of credits, busy or down hands the brief to the next instead of the
- * employer.
+ * The c0mpute peer network (through @profullstack/ai-providers) writes it, and
+ * while c0mpute is on nothing else is ever asked: when it fails, the employer
+ * is told to try again. This is MIT software other people self-host, so a
+ * board that turns c0mpute off (C0MPUTE_DISABLED) can use a vendor key of its
+ * own instead. With nothing available the feature is absent from the page
+ * rather than present and broken.
  *
  * Written against the two REST APIs directly rather than either vendor SDK.
  * One dependency per provider to fill in a form is a poor trade for a package
@@ -43,13 +41,13 @@ export type WriterProvider = 'c0mpute' | 'anthropic' | 'openai';
 /**
  * The providers this instance can use, in the order they are tried.
  *
- * c0mpute first: the vendor accounts are not being topped up. Then Anthropic
- * when both vendor keys are set, so the same brief goes to the same model
- * whenever it can; OpenAI only answers when the others could not.
+ * c0mpute alone, unless the board's owner turned it off. Then their own keys:
+ * Anthropic when both are set, so the same brief goes to the same model
+ * whenever it can; OpenAI only answers when that could not.
  */
 export function writerProviders(config: Config): WriterProvider[] {
+  if (config.c0mpute != null) return ['c0mpute'];
   const providers: WriterProvider[] = [];
-  if (config.c0mpute != null) providers.push('c0mpute');
   if (config.anthropicApiKey !== null) providers.push('anthropic');
   if (config.openaiApiKey !== null) providers.push('openai');
   return providers;
