@@ -272,7 +272,7 @@ function fakeC0mpute(answer, sent = []) {
   };
 }
 
-test('c0mpute is tried first whenever it is on', () => {
+test('c0mpute is the only provider whenever it is on', () => {
   assert.equal(writerProvider({ ...CONFIG, c0mpute: { apiKey: null } }), 'c0mpute');
   assert.equal(
     writerProvider({ ...CONFIG, c0mpute: { apiKey: 'ik' }, anthropicApiKey: 'sk-y', openaiApiKey: 'sk-x' }),
@@ -289,10 +289,12 @@ test('a c0mpute answer becomes the draft', async () => {
   assert.ok(sent.every((url) => !url.includes('openai')), 'the vendor is never called');
 });
 
-test('a c0mpute failure falls back to the vendor', async () => {
+test('a c0mpute failure is said plainly, and a vendor key is never used', async () => {
   const sent = [];
-  const values = await draftListing('A real brief about a real job.', { boardName: 'B', orgName: null },
-    { ...CONFIG, c0mpute: { apiKey: 'ik_test' }, openaiApiKey: 'sk-oai' }, fakeC0mpute(null, sent));
-  assert.equal(values['title'], 'Senior Go Engineer');
-  assert.equal(sent.at(-1), 'https://api.openai.com/v1/chat/completions');
+  await assert.rejects(
+    draftListing('A real brief about a real job.', { boardName: 'B', orgName: null },
+      { ...CONFIG, c0mpute: { apiKey: 'ik_test' }, anthropicApiKey: 'sk-ant', openaiApiKey: 'sk-oai' }, fakeC0mpute(null, sent)),
+    /c0mpute network could not draft/,
+  );
+  assert.ok(sent.length > 0 && sent.every((url) => url.startsWith('https://infernetprotocol.com/')), String(sent));
 });
