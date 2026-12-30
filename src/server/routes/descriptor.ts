@@ -25,7 +25,7 @@ export async function descriptorFor(pool: pg.Pool, config: Config): Promise<Inst
     endpoints: {
       search: `${config.publicUrl}/api/v1/jobs`,
       openapi: `${config.publicUrl}/api/v1/openapi.json`,
-      mcp: `${config.publicUrl}/api/mcp`,
+      mcp: `${config.publicUrl}/mcp`,
       feed: `${config.publicUrl}/jobs.json`,
     },
     directory: config.isDirectory,

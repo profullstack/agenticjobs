@@ -67,7 +67,7 @@ export function createApp(
       contact: 'mailto:anthony@profullstack.com',
       // /i/ is an invite link: a chat app's link preview must not be sold a
       // crawl pass for it, and the page spends nothing.
-      openPaths: ['/api/health', '/llms.txt', '/.well-known/', '/i/'],
+      openPaths: ['/api/health', '/mcp', '/llms.txt', '/.well-known/', '/i/'],
       // A session cookie that is merely present is a hint, never a pass (x402-gateway
       // 0.18.3): it spares a signed-in reader's odd browser string, but GPTBot with a
       // made-up cookie is still charged. It used to be `exempt`, which let it read free.
@@ -84,6 +84,7 @@ export function createApp(
     securityHeaders({ formActions: config.coinpay === null ? [] : [config.coinpay.url] }),
   );
   app.use('/api/*', apiCors());
+  app.use('/mcp', apiCors());
   // First-touch ?ref= affiliate attribution, kept until a sign-up spends it.
   app.use('*', trackRef());
 
@@ -122,6 +123,11 @@ export function createApp(
   app.route('/api/v1', apiRoutes());
   // The MCP tools call this same app, so the getter is resolved lazily: the
   // app does not exist yet at the point the routes are mounted on it.
+  app.route(
+    '/mcp',
+    mcpRoutes(() => app),
+  );
+  // The address before 2026-12-30, kept for clients and boards that know it.
   app.route(
     '/api/mcp',
     mcpRoutes(() => app),
@@ -198,7 +204,7 @@ export function createApp(
 }
 
 function wantsJson(accept: string | undefined, path: string): boolean {
-  if (path.startsWith('/api/')) return true;
+  if (path.startsWith('/api/') || path === '/mcp') return true;
   if (accept === undefined) return false;
   return accept.includes('application/json') && !accept.includes('text/html');
 }

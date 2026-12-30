@@ -1,7 +1,7 @@
 /**
  * MCP over stdio, pointed at a board.
  *
- * The same tools the board serves at /api/mcp, hosted in a local process so a
+ * The same tools the board serves at /mcp, hosted in a local process so a
  * client that only speaks stdio can use a remote board. Credentials come from
  * the terminal's own config, so `agenticjobs login` is the whole setup.
  *

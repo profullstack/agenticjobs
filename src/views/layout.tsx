@@ -155,7 +155,7 @@ export const Layout: FC<PropsWithChildren<PageProps>> = (props) => {
           type="module"
           data-webmcp=""
           src="https://cdn.jsdelivr.net/npm/@profullstack/webmcp@0/src/embed.js"
-          data-mcp="/api/mcp"
+          data-mcp="/mcp"
           data-mcp-exclude={WEBMCP_EXCLUDE}
           data-search-api="/api/v1/jobs?q={query}&limit={limit}"
           data-search-description="Search published jobs on this board by title, stack or anything else."

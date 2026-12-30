@@ -3536,18 +3536,18 @@ describe('the API', { skip: reason === '' ? false : `no database: ${reason}` }, 
   describe('MCP', () => {
     test('initialize, list and call all work over the loopback dispatcher', async () => {
       const init = (await (
-        await post('/api/mcp', { jsonrpc: '2.0', id: 1, method: 'initialize', params: {} })
+        await post('/mcp', { jsonrpc: '2.0', id: 1, method: 'initialize', params: {} })
       ).json()) as { result: { protocolVersion: string; instructions: string } };
       assert.match(init.result.protocolVersion, /^\d{4}-\d{2}-\d{2}$/);
       assert.match(init.result.instructions, /Nothing is scraped/);
 
       const tools = (await (
-        await post('/api/mcp', { jsonrpc: '2.0', id: 2, method: 'tools/list' })
+        await post('/mcp', { jsonrpc: '2.0', id: 2, method: 'tools/list' })
       ).json()) as { result: { tools: { name: string }[] } };
       assert.ok(tools.result.tools.length >= 10);
 
       const called = (await (
-        await post('/api/mcp', {
+        await post('/mcp', {
           jsonrpc: '2.0',
           id: 3,
           method: 'tools/call',
@@ -3559,7 +3559,7 @@ describe('the API', { skip: reason === '' ? false : `no database: ${reason}` }, 
     });
 
     test('a notification is answered with nothing at all', async () => {
-      const response = await post('/api/mcp', {
+      const response = await post('/mcp', {
         jsonrpc: '2.0',
         method: 'notifications/initialized',
       });
@@ -3575,7 +3575,7 @@ describe('the API', { skip: reason === '' ? false : `no database: ${reason}` }, 
       const token = await createSession(pool as never, user.rows[0]?.['id'] as string, {});
       const response = (await (
         await post(
-          '/api/mcp',
+          '/mcp',
           {
             jsonrpc: '2.0',
             id: 9,

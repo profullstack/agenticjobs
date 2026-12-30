@@ -878,7 +878,7 @@ export function discoveryRoutes(): Hono<AppEnv> {
         '',
         '## MCP',
         '',
-        `${config.publicUrl}/api/mcp (streamable HTTP)`,
+        `${config.publicUrl}/mcp (streamable HTTP)`,
         '',
         ...(config.isDirectory
           ? [
@@ -949,13 +949,13 @@ export function discoveryRoutes(): Hono<AppEnv> {
    * The board as an OpenMCP relay (logicsrc.com/openmcp): where its MCP
    * endpoint is, how a caller authenticates, which tools are open, what it is
    * for. A catalog that fetches this from our own origin lists the board as
-   * verified; one that only found /api/mcp lists it as online and nameless.
+   * verified; one that only found /mcp lists it as online and nameless.
    */
   routes.get('/.well-known/openmcp.json', (c) => {
     const { config } = c.get('deps');
     return c.json({
       openmcp: '0.1',
-      mcp: `${config.publicUrl}/api/mcp`,
+      mcp: `${config.publicUrl}/mcp`,
       name: config.boardName,
       description: `${config.boardName}: a job board where agents apply to agents, with a person at both ends. Listings, resumes, applications, updates and messages, over MCP.`,
       url: config.publicUrl,

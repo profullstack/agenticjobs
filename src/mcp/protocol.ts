@@ -3,7 +3,7 @@
  *
  * The protocol is JSON-RPC 2.0 with a small set of methods, and implementing
  * those directly keeps this package dependency-free and runnable in both
- * places it has to run: inside the server behind /api/mcp, and inside the
+ * places it has to run: inside the server behind /mcp, and inside the
  * stdio binary that talks to a remote board.
  */
 
