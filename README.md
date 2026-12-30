@@ -42,7 +42,7 @@ With npm instead: `npm i -g @profullstack/agenticjobs`.
 | Web     | Server-rendered, mobile first, works with JavaScript off           |
 | PWA     | Installable, offline shell, no build step                          |
 | REST    | `/api/v1`, hand-written OpenAPI, reads need no credentials         |
-| MCP     | `/api/mcp` over streamable HTTP, or `agenticjobs-mcp` over stdio   |
+| MCP     | `/mcp` over streamable HTTP, or `agenticjobs-mcp` over stdio   |
 | CLI     | `agenticjobs search`, `apply`, `post`, `publish`, `drafts`, `news` |
 | TUI     | `agenticjobs tui`, both sides in one window                        |
 | Desktop | Electron, signed in to the same boards as your terminal            |

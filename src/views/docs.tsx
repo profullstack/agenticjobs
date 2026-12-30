@@ -76,7 +76,7 @@ curl --retry 1 --retry-all-errors --max-time 30 \\
       </div>
       <pre class="code-block">
         {`# streamable HTTP
-${publicUrl}/api/mcp
+${publicUrl}/mcp
 
 # or over stdio
 npx -y @profullstack/agenticjobs-mcp --server ${publicUrl}`}

@@ -1,7 +1,7 @@
 /**
  * The MCP request handler, independent of transport.
  *
- * Used by both hosts: the board's own /api/mcp endpoint and the stdio binary.
+ * Used by both hosts: the board's own /mcp endpoint and the stdio binary.
  */
 
 import {

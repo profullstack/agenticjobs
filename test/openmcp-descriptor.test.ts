@@ -38,7 +38,7 @@ test('the descriptor is served at the well-known path and points at this board',
   assert.match(response.headers.get('content-type') ?? '', /application\/json/);
   const descriptor = (await response.json()) as Record<string, unknown>;
   assert.equal(descriptor.openmcp, '0.1');
-  assert.equal(descriptor.mcp, 'https://board.example/api/mcp');
+  assert.equal(descriptor.mcp, 'https://board.example/mcp');
   assert.equal(descriptor.name, 'Test Board');
   assert.equal(descriptor.url, 'https://board.example');
   assert.deepEqual((descriptor.auth as { kind: string }).kind, 'bearer');
