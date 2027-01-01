@@ -28,7 +28,7 @@ importers:
         version: 1.0.3
       '@profullstack/footer':
         specifier: latest
-        version: 0.7.0
+        version: 0.10.2
       '@profullstack/hqtui':
         specifier: ^0.11.1
         version: 0.11.1
@@ -48,8 +48,8 @@ importers:
         specifier: 0.4.0
         version: 0.4.0
       '@profullstack/x402-gateway':
-        specifier: ^0.20.0
-        version: 0.20.0
+        specifier: ^0.25.0
+        version: 0.25.0
       '@simplewebauthn/server':
         specifier: ^14.0.3
         version: 14.0.3
@@ -185,8 +185,8 @@ packages:
   '@profullstack/emailer@1.0.3':
     resolution: {integrity: sha512-VyAtCcfnSI6LOwJvWogCr3ZNmEsaZw+iuWrqnosLsdcKsbRyCrCmXigMNZJZEjlgYlR+lK//PwNPG+xtCFvWAw==}
 
-  '@profullstack/footer@0.7.0':
-    resolution: {integrity: sha512-Xvisf7+VTTy7VsX7UTY0VijybHr+Cx3hxlnNT0ExOHq6i1sUxQ1yM1wjYQJumP86oan93vgBODR6DQ0uZKINoA==}
+  '@profullstack/footer@0.10.2':
+    resolution: {integrity: sha512-J+bUwsnGHnrosB6dD5gjZsBcxOp7/P93U6+YqHUKL0o+Wf/4fhid+hoFzMJEqu/zHlEc5j6PCE5imJhZs6y+VA==}
     engines: {node: '>=18'}
     hasBin: true
     peerDependencies:
@@ -250,8 +250,8 @@ packages:
     resolution: {integrity: sha512-wfTO5OHrVP2IZS9MD4mUDijZhxryzIHgHIdOOwTwc5Ds3z5JyZwdYnwkiLCXSXcquX0pR5vGMBpBNjGmgrJ4tg==}
     engines: {node: '>=18'}
 
-  '@profullstack/x402-gateway@0.20.0':
-    resolution: {integrity: sha512-gdOAsrxwBw4REZJHSpFR8HnC5lmuqQJGDPV8SAqZX6CQTi4HY7ztwysGcd9dp70EDYugYcHERC5hIrFtAFi1dA==}
+  '@profullstack/x402-gateway@0.25.0':
+    resolution: {integrity: sha512-xgHkJwy3fm1troFXgJJF0iPNksXtdH1JXsIJbmWAeArsdR4Zdy9SpUXD9ee3uGM1PJCXZl2Y5jxXgJpvcg+w+Q==}
     engines: {node: '>=20.11'}
 
   '@simplewebauthn/server@14.0.3':
@@ -1007,7 +1007,7 @@ snapshots:
 
   '@profullstack/emailer@1.0.3': {}
 
-  '@profullstack/footer@0.7.0': {}
+  '@profullstack/footer@0.10.2': {}
 
   '@profullstack/hqtui@0.11.1': {}
 
@@ -1029,7 +1029,7 @@ snapshots:
 
   '@profullstack/weekly-digest@0.4.0': {}
 
-  '@profullstack/x402-gateway@0.20.0':
+  '@profullstack/x402-gateway@0.25.0':
     dependencies:
       '@profullstack/keys': 0.1.0
 
